@@ -65,3 +65,11 @@
 | Q8   | at-least-once+seq 去重；**文档谎称 SQLite 账本** | E-029, E-030      |
 | Q9   | 无轮换、无过渡窗口，仅公开 seed 守卫             | E-032             |
 | Q10  | 策略明文"重套件留本地"，风险=开发者纪律          | E-033             |
+
+## D2-1/D2-2 新线复核（@5d3a4d33，2026-12-08 执行轮）
+
+- **工具修复**：Day2 dependency-cruiser 只解析 37 模块的两重根因——(a) 生成的 `.dependency-cruiser.cjs` extensions 缺 .ts/.tsx；(b) dlx 环境自动拉 typescript 7.0.2 不满足 peer 范围（`>=2 <7 || >=7.1 <8`）致 TS 扩展整体禁用。钉 `typescript@5.8.3` 后全量解析：1997 模块/8672 边/0 unresolved（产物 research/05_graphs/cruise-newline.json，解析脚本 research/05_graphs/analyze_cruise.py）。
+- **跨 app import**：apps/\* 间源码边=0；唯一越界=16 条静态资产引用（desktop→web 15 svg + desktop→installer 1 png）。E-053"新线无 eslint 拦截"的兑现风险暂未发生 → E-065。
+- **循环普查**：25 SCC/159 文件——node-services 81（最大 61 文件环群，枢纽 catalog.generated.ts，实读为生成 hub 注册模式，传递耦合仍在）、web 53（composer 19 群/decision 13 群与 E-026 旧线口径一致）、desktop 7、local-installation 12、teamhub-cli 3、document-model 3；room-queries 扇入 88（E-026 的 57 下界经别名解析坐实）→ E-066。
+- **对 E-026 的影响**：其 PARTIAL 的 @ 别名缺口在新线闭合；旧线数字不追溯修订。
+- **定性补测**：`tsPreCompilationDeps:'specify'` 重跑区分类型边——61 环群为类型级环（contracts.ts 全 import type），运行时边仅 10 SCC/34 文件、最大 8 环，catalog hub 不入任何运行时环；危害=typecheck 波及面，非运行时初始化风险。

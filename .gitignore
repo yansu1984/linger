@@ -47,3 +47,6 @@ __pycache__/
 .idea/
 # The Desktop app builds TeamHub for a source checkout here.
 .simplexai-runtime/
+
+# dependency-cruiser graph dumps from research/ (large generated JSON)
+research/05_graphs/cruise-*.json
