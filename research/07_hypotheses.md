@@ -8,8 +8,8 @@
 - 证伪条件: 在 apps/computer 或 packages 中找到 expert 路由/分层放置实现，或仓内 tok/s 基准测试。
 - 搜索路径: apps/computer/local-daemon/internal/localmodels/\*; prefix_warmup.go; docs/local-inference.md; third_party/。
 - 证据 / 反例 / 实验: 已有 E-023（estimate 标注、引擎不在仓内）；ModelQueue 并发闸见 agent/AGENTS.md local_models_concurrency_probe 节。**Day4+ 已验证：E-040（kit 本体也是外部预编译包，钉 0.1.0.dev60；仓内无 expert 放置代码，反例搜索记录在 C16）。**
-- 结论: **VERIFIED**——预测成立且加强：仓内无分层放置算法，localmodels 集成面只做动作编排/前缀预热/并发探针/展示校验；性能数字除 24GB 档（外部引擎实测）外均为估算或社区锚定，仓内无可复跑推理基准（唯一入库基准是记忆 benchmark）。执行轮再加强：引擎仓实证为真代码库（约 58MB C++/CUDA/Metal，engine/src/poly/ 含 cpu_experts/expert_card 分层放置实现+basinkv.cu 187KB，E-062）——"价值在仓外"由推断升级为直接证据。
-- 产品含义 / 竞品对比: 与 llama.cpp/vLLM 生态对比时，护城河在引擎仓库（PolyStrata/Strata 独立 repo，Q18 许可耦合风险）而非主仓；尽调需单独审 PolyStrata。
+- 结论: **VERIFIED（仓内侧）**——预测成立：仓内无分层放置算法，localmodels 集成面只做动作编排/前缀预热/并发探针/展示校验；性能数字除 24GB 档（外部引擎实测）外均为估算或社区锚定，仓内无可复跑推理基准（唯一入库基准是记忆 benchmark）。原"引擎仓实证真代码库（E-062）"加强项已随范围修正删除——引擎本体质量回到"范围外未核"。
+- 产品含义 / 竞品对比: 与 llama.cpp/vLLM 生态对比时，本次可证的护城河仅到主仓集成层；引擎仓库（PolyStrata/Strata 独立 repo）的质量与许可为尽调遗留项（Q18 范围外）。
 
 ## H-2 (H-Exec) 本地执行的权限模型是"审批卡片+Runtime 豁免+allowlist 三态"，回滚与沙箱弱
 
