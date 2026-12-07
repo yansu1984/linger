@@ -187,10 +187,16 @@ module.exports = {
     },
 
     // Which modules to exclude
-    // exclude : {
-    //   // path: an array of regular expressions in strings to match against
-    //   path: '',
-    // },
+    // Day2-3 scope: handwritten sources only — no test fixtures, no
+    // contracts/generated, no build output.
+    exclude: {
+      path: [
+        "(^|/)(node_modules|dist|build|coverage)/",
+        "(^|/)tests?/",
+        "(^|/)contracts/generated/",
+        "[.](?:test|spec|stories)[.](?:ts|tsx|mts|cts|js|mjs|cjs)$",
+      ],
+    },
 
     // Which modules to exclusively include (array of regular expressions in strings)
     // dependency-cruiser will skip everything that doesn't match this pattern
@@ -299,12 +305,9 @@ module.exports = {
       // Only works when the 'exportsFields' array is non-empty.
       conditionNames: ["import", "require", "node", "default", "types"],
 
-      // The extensions, by default are the same as the ones dependency-cruiser
-      // can access (run `npx dependency-cruiser --info` to see which ones that are in
-      // _your_ environment). If that list is larger than you need you can pass
-      // the extensions you actually use (e.g. ['.js', '.jsx']). This can speed
-      // up module resolution, which is the most expensive step.
-      extensions: [".mjs", ".js"],
+      // The Day2 run only saw 37 modules because .ts/.tsx were not resolvable
+      // extensions in this TS monorepo; workspace packages export src/*.ts.
+      extensions: [".ts", ".tsx", ".mts", ".mjs", ".js", ".cjs", ".json"],
 
       // What to consider a 'main' field in package.json
       mainFields: ["module", "main", "types", "typings"],

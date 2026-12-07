@@ -1,6 +1,6 @@
 # Sensing Report: Linger @045725d4（增量复核至 @5d3a4d33，2026-12-08）
 
-> 依据 oss-recon-kit/skills/sensing-report：仅基于 VERIFIED/PARTIAL 证据写作；REFUTED 条目（E-009、E-043）只以修正后结论入账。E-xxx 指 research/evidence/EVIDENCE_LOG.md（64 条，verify_evidence.py 0 问题），C-xxx 指 research/05_challenge_log.md。竞品公开事实与出处表见 09_competitive.md。环境与方法见附录。
+> 依据 oss-recon-kit/skills/sensing-report：仅基于 VERIFIED/PARTIAL 证据写作；REFUTED 条目（E-009、E-043）只以修正后结论入账。E-xxx 指 research/evidence/EVIDENCE_LOG.md（66 条，verify_evidence.py 0 问题），C-xxx 指 research/05_challenge_log.md。竞品公开事实与出处表见 09_competitive.md。环境与方法见附录。
 
 ## 1. Executive judgment
 
@@ -57,7 +57,7 @@
 | architecture.md"事件写 SQLite 账本" | 实为内存 MemoryLedger，崩溃语义=interrupted                                                                                                                                                                     | E-029（REFUTES E-009）/C9     |
 | "TeamHub 唯一产品状态权威"          | 限定成立：协作/身份态唯一；执行态在 Daemon 内存、记忆态在共享库 memory_index、Document 直写 document_bodies（有意设计+契约测试锁定）                                                                            | C6/E-017/E-031                |
 | "本地优先，无云账单"                | 执行/数据面在用户机器，控制面在厂商——connector 密钥托管 Composio（teamhub AGENTS.md 约定）、权重下载走自建 releases.heylinger.com（E-051）、移动/远程经官方 Relay 节点（E-052）——"本地"的边界是数据面而非控制面 | E-051/E-052/teamhub AGENTS.md |
-| "禁止跨 apps/\* import"             | 旧线由 eslint error 级强制（E-025）；新线公开历史自始无该拦截，无替代守卫——约定级                                                                                                                               | E-053/C23                     |
+| "禁止跨 apps/\* import"             | 旧线由 eslint error 级强制（E-025）；新线无该拦截（E-053/C23），但 dependency-cruiser 实测跨 app 源码 import=0——约定暂未被违反，越界仅 16 条静态资产引用（desktop 直引 web svg/installer png）                  | E-053/C23/E-065               |
 
 ## 5. 差异化与护城河（可复制性）
 
@@ -68,7 +68,7 @@
 
 ## 6. 风险与失败模式
 
-- **技术**：混版本闸维护成本（E-034）；memory 流水线恢复主路径已实证闭合（E-064，残余=另两处事务未逐一注入）；room-queries god-module+缓存 key 隐式契约，前端重构摩擦（E-026/E-035~E-037）。
+- **技术**：混版本闸维护成本（E-034）；memory 流水线恢复主路径已实证闭合（E-064，残余=另两处事务未逐一注入）；room-queries god-module+缓存 key 隐式契约，前端重构摩擦（E-026/E-035~E-037）；新线循环普查 25 SCC/159 文件——最大为 node-services 61 文件 agent-features 生成 hub 环群（传递耦合，非手写病态）（E-066）。
 - **产品**：背景任务饥饿伤长任务口碑（E-038）；proactive 误学习无恢复工具→骚扰不可逆感（E-045，copy-forward 回滚单条 SQL 可行但无产品入口，真实不可逆点在已发 outputs，E-058）；记忆错误事实靠人改文档重发布（E-044）。
 - **安全**：单 seed 无轮换（E-010/E-032）；审批豁免面（E-041）+ **能力协商静默降级**——旧 Daemon 报 permissionReview=false 即无审批运行，Web 端无"此连接无审批"标记（E-055）；无执行回滚（E-042）；Chrome profile 接管+anti-bot 的合规边界（E-052）；BYOK key 仅存请求内、不落日志/DB/Room（agent/AGENTS.md model_source 节，正面）。
 - **生态/信任**：历史可重写——已证实 1 次（12-07 新根，E-046），此前 8 天短历史性质未定（浅克隆截断已否定"开源前压缩"推断，E-021）；引擎供应链已透明（三上游仓公开+SHA256 钉死，E-057）但引擎 npm 镜像 UNLICENSED 字段与 MIT 源仓矛盾待解释；CI 对 TeamHub 业务/E2E 零兜底（E-011/E-033，E-047 修正后仍成立的部分）。
@@ -99,13 +99,13 @@
 
 ## 附录
 
-**Evidence 索引**（64 条全量见 EVIDENCE_LOG.md，按主题分组）：
+**Evidence 索引**（66 条全量见 EVIDENCE_LOG.md，按主题分组）：
 
 - 仓库/运行基线：E-001~E-008（E-005 为工作区状态记录）
 - 连接/执行/审批：E-009（REFUTED，修正见 E-029）、E-016、E-018、E-019、E-028~E-030、E-034、E-038~E-042、E-048、E-050、E-055
 - 契约/CI/历史：E-004、E-011~E-015、E-020~E-022、E-025、E-033、E-046、E-047、E-053
 - 记忆/主动：E-043（REFUTED 原预测，修正口径见 E-044/E-049）、E-044、E-045、E-049
-- 架构/前端：E-002、E-003、E-017、E-024、E-026、E-027、E-031、E-035~E-037
+- 架构/前端：E-002、E-003、E-017、E-024、E-026、E-027、E-031、E-035~E-037、E-065、E-066
 - 安全：E-010、E-032
 - 声明张力：E-014、E-021、E-023、E-029、E-046、E-051
 - 新模块：E-052
@@ -115,4 +115,4 @@ REFUTED 入账规则：E-009、E-043 仅以修正后结论进入本报告（分�
 
 **NOT_RUN 清单**：GPU 全链路效果压测（引擎+权重体积，探针单测已真机过，E-056）；审批链活环境绕过实验（需全栈，静态链已闭合，E-055）；amb120 product 全量臂（nightly wiki 超时阻塞，E-060）；relay 抓包（需移动面）。memory 流水线故障注入已完成（E-064，U7 主路径闭合）。
 
-**方法与环境**：浅克隆 @045725d4 主证据线 + @5d3a4d33 增量复核（工作树已切新线，旧线保留）；无 codebase-memory MCP，退化方案=rg+静态 import 图+实读（见 06_graph_queries 头部）；node v22.22.2 / go 1.26.2（node 22 基线失败见 E-008）；浅克隆致 git 时间线证据不可用（E-021），历史类结论仅采 E-046 的可证部分；memory postgres 套件与崩溃注入在本机真库跑通（E-063/E-064，node 22 无时序失败）；所有行号引用经 verify_evidence.py 校验（64 条，0 问题）。
+**方法与环境**：浅克隆 @045725d4 主证据线 + @5d3a4d33 增量复核（工作树已切新线，旧线保留）；无 codebase-memory MCP，退化方案=rg+静态 import 图+实读（见 06_graph_queries 头部）；新线复核期 dependency-cruiser 已修通（extensions 补 .ts/.tsx + 钉 typescript@5.8.3 满足 peer 范围，1997 模块全量解析，E-065/E-066）；node v22.22.2 / go 1.26.2（node 22 基线失败见 E-008）；浅克隆致 git 时间线证据不可用（E-021），历史类结论仅采 E-046 的可证部分；memory postgres 套件与崩溃注入在本机真库跑通（E-063/E-064，node 22 无时序失败）；所有行号引用经 verify_evidence.py 校验（66 条，0 问题）。
